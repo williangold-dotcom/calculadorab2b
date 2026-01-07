@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Perda de Vendas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 40px;
+    }
+    .box {
+      max-width: 460px;
+      background: #fff;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .highlight {
+      font-weight: bold;
+      font-size: 17px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Calculadora de Perda de Vendas</h2>
+
+    <label>Faturamento mensal (R$)</label>
+    <input type="number" id="faturamento" value="15000000">
+
+    <label>Número de vendedores</label>
+    <input type="number" id="vendedores" value="7">
+
+    <label>Horas perdidas por vendedor / dia</label>
+    <input type="number" id="horasPerdidas" value="1">
+
+    <label>Horas de trabalho por dia</label>
+    <input type="number" id="horasDia" value="8">
+
+    <label>Dias úteis por mês</label>
+    <input type="number" id="diasMes" value="22">
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div class="result" id="resultado"></div>
+  </div>
+
+  <script>
+    function formatar(valor) {
+      return valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+    }
+
+    function calcular() {
+      const faturamento = Number(document.getElementById('faturamento').value);
+      const vendedores = Number(document.getElementById('vendedores').value);
+      const horasPerdidas = Number(document.getElementById('horasPerdidas').value);
+      const horasDia = Number(document.getElementById('horasDia').value);
+      const diasMes = Number(document.getElementById('diasMes').value);
+
+      const valorHora = faturamento / (diasMes * horasDia);
+      const perdaPorVendedorDia = valorHora * horasPerdidas;
+      const perdaDiaria = perdaPorVendedorDia * vendedores;
+      const perdaMensal = perdaDiaria * diasMes;
+      const perdaAnual = perdaMensal * 12;
+
+      document.getElementById('resultado').innerHTML = `
+        <div class="highlight">Valor faturado por hora: R$ ${formatar(valorHora)}</div>
+        <br>
+        <strong>Perda por vendedor:</strong><br>
+        • Dia: R$ ${formatar(perdaPorVendedorDia)}<br>
+        • Mês: R$ ${formatar(perdaPorVendedorDia * diasMes)}<br>
+        • Ano: R$ ${formatar(perdaPorVendedorDia * diasMes * 12)}<br><br>
+
+        <strong>Perda total da empresa:</strong><br>
+        • Dia: R$ ${formatar(perdaDiaria)}<br>
+        • Mês: R$ ${formatar(perdaMensal)}<br>
+        • Ano: R$ ${formatar(perdaAnual)}
+      `;
+    }
+  </script>
+
+</body>
+</html>
